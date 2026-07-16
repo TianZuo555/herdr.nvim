@@ -14,10 +14,10 @@ local config = require("herdr.config")
 local transport = require("herdr.transport")
 
 -- Outside Herdr, references retain the clipboard behavior.
-config.setup({ command = "printf" })
+config.setup({ command = "printf", clipboard_register = '"' })
 set_context(false)
 transport.send_or_copy("lua/test.lua", { label = "file reference" })
-assert(vim.fn.getreg("+") == "lua/test.lua")
+assert(vim.fn.getreg('"') == "lua/test.lua")
 assert(notifications[#notifications].message:match("Copied file reference"))
 
 -- Inside Herdr, select the agent in the same tab, send without Enter, then focus it.
