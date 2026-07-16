@@ -1,0 +1,89 @@
+# herdr.nvim
+
+Send Neovim file, selection, and function references directly to coding agents running in the same [Herdr](https://herdr.dev) tab.
+
+`herdr.nvim` keeps the normal clipboard workflow outside Herdr. Inside Herdr, it discovers a neighboring agent pane, types the reference into that pane without submitting it, and focuses the agent so you can continue the prompt.
+
+## Features
+
+- Sends relative file paths, visual line ranges, and Tree-sitter function ranges
+- Targets only agent panes in Neovim's current Herdr tab
+- Focuses the selected agent after delivery
+- Uses `vim.ui.select` when a tab contains multiple agents
+- Falls back to the clipboard outside Herdr or when no agent is available
+- Supports CodeDiff buffers when `codediff.nvim` is installed
+- Includes `:checkhealth herdr`
+
+## Requirements
+
+- Neovim 0.10+
+- [Herdr](https://herdr.dev) available as `herdr` in `PATH`
+- A clipboard provider for fallback copying
+
+## Installation
+
+### lazy.nvim
+
+```lua
+{
+  "TianZuo555/herdr.nvim",
+  opts = {},
+}
+```
+
+The default mappings are:
+
+| Mapping | Mode | Action |
+| --- | --- | --- |
+| `<leader>an` | Normal, Visual | Share the current file reference |
+| `<leader>aa` | Visual | Share the selected line range |
+| `<leader>af` | Normal, Visual | Share the surrounding function or current line |
+
+## Configuration
+
+```lua
+require("herdr").setup({
+  command = "herdr",
+  focus_after_send = true,
+  clipboard_register = "+",
+  notify = true,
+  keymaps = {
+    group = {
+      prefix = "<leader>a",
+      name = "Herdr",
+      -- icon = { icon = "󰚩", color = "cyan" }, -- which-key.nvim
+    },
+    file = "<leader>an",
+    selection = "<leader>aa",
+    function_ref = "<leader>af",
+  },
+})
+```
+
+Set a mapping to `false` to disable it. Set `keymaps.group = false` to hide the which-key group, or `keymaps = false` to disable all default mappings.
+
+## API
+
+You can send arbitrary text through the same Herdr-aware transport:
+
+```lua
+require("herdr").send_or_copy("Please inspect README.md:10-20", {
+  label = "prompt reference",
+})
+```
+
+The plugin uses `herdr pane send-text`, so it inserts text without pressing Enter. After a successful send, `herdr agent focus` moves focus to that agent pane. Set `focus_after_send = false` to remain in Neovim.
+
+## How pane selection works
+
+1. Neovim must be running inside Herdr (`HERDR_ENV=1`).
+2. The plugin lists panes in `HERDR_WORKSPACE_ID`.
+3. It keeps detected agent panes whose `tab_id` matches `HERDR_TAB_ID` and excludes Neovim's own pane.
+4. One match is selected automatically; multiple matches open `vim.ui.select`.
+5. No match falls back to the configured clipboard register.
+
+Run `:checkhealth herdr` to diagnose the executable, environment IDs, and same-tab agent discovery.
+
+## License
+
+MIT
