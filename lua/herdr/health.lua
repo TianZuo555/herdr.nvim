@@ -51,15 +51,15 @@ function M.check()
 
   local agents = 0
   for _, pane in ipairs(panes) do
-    if pane.tab_id == tab_id and pane.pane_id ~= pane_id and pane.agent and pane.agent ~= "" then
+    if pane.workspace_id == workspace_id and pane.pane_id ~= pane_id and pane.agent and pane.agent ~= "" then
       agents = agents + 1
     end
   end
 
   if agents > 0 then
-    vim.health.ok(string.format("Found %d agent pane(s) in the current tab", agents))
+    vim.health.ok(string.format("Found %d agent pane(s) in the current workspace", agents))
   else
-    vim.health.warn("No agent pane found in the current Herdr tab; references will use the clipboard fallback")
+    vim.health.warn("No agent pane found in the current Herdr workspace; references will use the clipboard fallback")
   end
 end
 

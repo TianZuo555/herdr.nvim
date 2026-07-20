@@ -1,15 +1,15 @@
 # herdr.nvim
 
-Send Neovim file, selection, and function references directly to coding agents running in the same [Herdr](https://herdr.dev) tab.
+Send Neovim file, selection, and function references directly to coding agents running in the same [Herdr](https://herdr.dev) workspace.
 
-`herdr.nvim` keeps the normal clipboard workflow outside Herdr. Inside Herdr, it discovers a neighboring agent pane, types the reference into that pane without submitting it, and focuses the agent so you can continue the prompt.
+`herdr.nvim` keeps the normal clipboard workflow outside Herdr. Inside Herdr, it discovers an agent pane in the current workspace, types the reference into that pane without submitting it, and focuses the agent so you can continue the prompt. A Herdr workspace is bound to one project checkout, so targets can be in another tab while remaining in the same worktree.
 
 ## Features
 
 - Sends relative file paths, visual line ranges, and Tree-sitter function ranges
-- Targets only agent panes in Neovim's current Herdr tab
+- Targets only agent panes in Neovim's current Herdr workspace (same project and worktree)
 - Focuses the selected agent after delivery
-- Uses `vim.ui.select` when a tab contains multiple agents
+- Uses `vim.ui.select` when a workspace contains multiple agents
 - Falls back to the clipboard outside Herdr or when no agent is available
 - Supports CodeDiff buffers when `codediff.nvim` is installed
 - Includes `:checkhealth herdr`
@@ -78,11 +78,11 @@ The plugin uses `herdr pane send-text`, so it inserts text without pressing Ente
 
 1. Neovim must be running inside Herdr (`HERDR_ENV=1`).
 2. The plugin lists panes in `HERDR_WORKSPACE_ID`.
-3. It keeps detected agent panes whose `tab_id` matches `HERDR_TAB_ID` and excludes Neovim's own pane.
-4. One match is selected automatically; multiple matches open `vim.ui.select`.
+3. It keeps detected agent panes whose `workspace_id` matches `HERDR_WORKSPACE_ID` and excludes Neovim's own pane.
+4. One match is selected automatically; multiple matches across any workspace tab open `vim.ui.select`.
 5. No match falls back to the configured clipboard register.
 
-Run `:checkhealth herdr` to diagnose the executable, environment IDs, and same-tab agent discovery.
+Run `:checkhealth herdr` to diagnose the executable, environment IDs, and same-workspace agent discovery.
 
 ## License
 

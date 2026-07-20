@@ -51,7 +51,7 @@ local function agent_panes(payload, context)
   local matches = {}
   for _, pane in ipairs(panes) do
     if
-      pane.tab_id == context.tab_id
+      pane.workspace_id == context.workspace_id
       and pane.pane_id ~= context.pane_id
       and type(pane.agent) == "string"
       and pane.agent ~= ""
@@ -164,7 +164,13 @@ function M.send_or_copy(text, opts)
         vim.ui.select(panes, {
           prompt = "Send reference to Herdr agent:",
           format_item = function(pane)
-            return string.format("%s (%s, %s)", pane.agent, pane.pane_id, pane.agent_status or "unknown")
+            return string.format(
+              "%s (%s, tab %s, %s)",
+              pane.agent,
+              pane.pane_id,
+              pane.tab_id,
+              pane.agent_status or "unknown"
+            )
           end,
         }, function(pane)
           if pane then

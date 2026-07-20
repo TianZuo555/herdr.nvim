@@ -20,7 +20,7 @@ transport.send_or_copy("lua/test.lua", { label = "file reference" })
 assert(vim.fn.getreg('"') == "lua/test.lua")
 assert(notifications[#notifications].message:match("Copied file reference"))
 
--- Inside Herdr, select the agent in the same tab, send without Enter, then focus it.
+-- Inside Herdr, select an agent in the same workspace (even in another tab), send without Enter, then focus it.
 set_context(true)
 local calls = {}
 vim.system = function(args, _, callback)
@@ -31,9 +31,9 @@ vim.system = function(args, _, callback)
       stdout = vim.json.encode({
         result = {
           panes = {
-            { pane_id = "w1:p1", tab_id = "w1:t1" },
-            { pane_id = "w1:p2", tab_id = "w1:t1", agent = "pi", agent_status = "idle" },
-            { pane_id = "w1:p3", tab_id = "w1:t2", agent = "codex", agent_status = "idle" },
+            { pane_id = "w1:p1", tab_id = "w1:t1", workspace_id = "w1" },
+            { pane_id = "w1:p2", tab_id = "w1:t2", workspace_id = "w1", agent = "pi", agent_status = "idle" },
+            { pane_id = "w2:p1", tab_id = "w2:t1", workspace_id = "w2", agent = "codex", agent_status = "idle" },
           },
         },
       }),
