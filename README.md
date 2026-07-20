@@ -62,6 +62,46 @@ require("herdr").setup({
 
 Set a mapping to `false` to disable it. Set `keymaps.group = false` to hide the which-key group, or `keymaps = false` to disable all default mappings.
 
+### Custom keymaps
+
+With lazy.nvim, override the built-in mappings through `opts.keymaps`:
+
+```lua
+{
+  "TianZuo555/herdr.nvim",
+  opts = {
+    keymaps = {
+      group = {
+        prefix = "<leader>h",
+        name = "Herdr",
+      },
+      file = "<leader>hr",
+      selection = "<leader>hs",
+      function_ref = "<leader>hf",
+    },
+  },
+}
+```
+
+For full control, disable the built-in mappings and map the public actions yourself:
+
+```lua
+{
+  "TianZuo555/herdr.nvim",
+  opts = { keymaps = false },
+  config = function(_, opts)
+    local herdr = require("herdr")
+    herdr.setup(opts)
+
+    vim.keymap.set({ "n", "x" }, "<leader>hr", herdr.share_file, { desc = "Share file with Herdr" })
+    vim.keymap.set("x", "<leader>hs", herdr.share_selection, { desc = "Share selection with Herdr" })
+    vim.keymap.set({ "n", "x" }, "<leader>hf", herdr.share_function, { desc = "Share function with Herdr" })
+  end,
+}
+```
+
+`share_selection` should be mapped in Visual mode. `share_file` and `share_function` support both Normal and Visual modes.
+
 ## API
 
 You can send arbitrary text through the same Herdr-aware transport:
